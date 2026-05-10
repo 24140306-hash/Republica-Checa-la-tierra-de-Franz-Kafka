@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Republica Checa - La Tierra de Kafka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Source Sans 3', sans-serif;
+      background: #f7f3ec;
+      color: #1e1610;
+    }
+
+    /* NAV */
+    nav {
+      background: #1e1610;
+      padding: 1rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav .logo {
+      color: #c9943a;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: #d4cfc6;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+    }
+
+    nav a:hover { color: #c9943a; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      height: 90vh;
+      display: flex;
+      align-items: flex-end;
+      padding: 4rem;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .hero-content .tag {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #c9943a;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 em {
+      font-style: italic;
+      color: #c9943a;
+    }
+
+    .hero-content p {
+      color: #d4cfc6;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #c9943a;
+      color: #1e1610;
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 0.8rem 2rem;
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #b04a2c; color: #fff; }
+
+    /* ABOUT */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 500px;
+    }
+
+    .about img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text {
+      padding: 4rem;
+      background: #fff;
+      border-left: 4px solid #c9943a;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #b04a2c;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #3d3020;
+      margin-bottom: 1rem;
+    }
+
+    blockquote {
+      border-left: 3px solid #b04a2c;
+      padding-left: 1rem;
+      font-style: italic;
+      color: #b04a2c;
+      font-size: 1rem;
+      margin: 1.2rem 0;
+      line-height: 1.6;
+    }
+
+    /* MUSEUMS */
+    .section {
+      padding: 4rem 3rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 { font-size: 2.2rem; }
+
+    .divider {
+      width: 50px;
+      height: 3px;
+      background: #c9943a;
+      margin: 1rem auto 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .card {
+      background: #fff;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-body .num {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: #c9943a;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .card-body p {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #4a3d28;
+    }
+
+    .card-body .location {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #4a5c38;
+      border: 1px solid #4a5c38;
+      padding: 0.25rem 0.6rem;
+    }
+
+    /* STATS */
+    .stats {
+      background: #c9943a;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .stat .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #1e1610;
+    }
+
+    .stat .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(30,22,16,0.65);
+      margin-top: 0.3rem;
+    }
+
+    /* PLACES */
+    .places-section {
+      background: #1e1610;
+      padding: 4rem 3rem;
+    }
+
+    .places-section .section-header h2 { color: #f7f3ec; }
+    .places-section .section-tag { color: #c9943a; }
+
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .place {
+      position: relative;
+      overflow: hidden;
+      height: 320px;
+    }
+
+    .place img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+      transition: transform 0.4s, filter 0.4s;
+    }
+
+    .place:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.75);
+    }
+
+    .place-info {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    }
+
+    .place-info .num {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: #c9943a;
+      margin-bottom: 0.3rem;
+    }
+
+    .place-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+
+    .place-info p {
+      font-size: 0.83rem;
+      color: #d4cfc6;
+      line-height: 1.55;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1e1610;
+      border-top: 1px solid #333;
+      padding: 2rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer .f-logo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: #f7f3ec;
+      font-size: 1.1rem;
+    }
+
+    footer .f-note {
+      font-size: 0.78rem;
+      color: #6b6055;
+      text-align: right;
+    }
+
+    @media (max-width: 850px) {
+      .about { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .places-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr 1fr; gap: 1.5rem 0; }
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1rem; }
+      .section { padding: 3rem 1.5rem; }
+      .places-section { padding: 3rem 1.5rem; }
+      .hero { padding: 2rem; height: 80vh; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Republica Checa</div>
+    <ul>
+      <li><a href="#kafka">Kafka</a></li>
+      <li><a href="#museos">Museos</a></li>
+      <li><a href="#lugares">Lugares</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1541849546-216549ae216d?w=1400&q=85" alt="Praga de noche"/>
+    <div class="hero-content">
+      <span class="tag">Trabajo escolar -- 3er Grado de Secundaria</span>
+      <h1>Republica Checa,<br/>la tierra de <em>Franz Kafka</em></h1>
+      <p>Un pais lleno de historia, arte y arquitectura que inspiro algunas de las obras mas importantes de la literatura universal.</p>
+      <a href="#kafka" class="btn">Conoce mas</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="kafka">
+    <img src="https://images.unsplash.com/photo-1560969184-10fe8719e047?w=900&q=80" alt="Calle historica de Praga"/>
+    <div class="about-text">
+      <span class="section-tag">-- Por que visitar --</span>
+      <h2>El pais que inspiro a un genio</h2>
+      <p>
+        Franz Kafka nacio el 3 de julio de <strong>1883 en Praga</strong>, capital de lo que 
+        hoy conocemos como la Republica Checa. Vivio practicamente toda su vida en esta ciudad 
+        y sus calles medievales, su ambiente misterioso y su historia milenaria influyeron 
+        directamente en su escritura.
+      </p>
+      <blockquote>
+        "Praga no te suelta. A esta madrecita tiene garras." -- Franz Kafka
+      </blockquote>
+      <p>
+        Visitar la Republica Checa es como entrar a las paginas de sus novelas. Cada rincon 
+        de Praga guarda una historia que vale la pena conocer.
+      </p>
+    </div>
+  </section>
+
+  <!-- MUSEUMS -->
+  <section class="section" id="museos" style="background:#f7f3ec;">
+    <div class="section-header">
+      <span class="section-tag">-- Cultura y arte --</span>
+      <h2>Museos que debes visitar</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Museo Kafka"/>
+        <div class="card-body">
+          <p class="num">01</p>
+          <h3>Museo Franz Kafka</h3>
+          <p>Dedicado completamente al escritor, este museo muestra manuscritos originales, fotografias y objetos personales de Kafka. Esta ubicado a orillas del rio Moldava y es imprescindible para entender su vida y obra.</p>
+          <span class="location">Josefov, Praga</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.civitatis.com/f/republica-checa/praga/guia/museo-nacional-m.jpg" alt="Museo Nacional"/>
+        <div class="card-body">
+          <p class="num">02</p>
+          <h3>Museo Nacional de Praga</h3>
+          <p>Un edificio imponente al final de la Plaza Wenceslao. Su coleccion incluye historia natural, historia checa y mineralogia. Es uno de los museos mas visitados de todo el pais y su arquitectura ya vale la visita.</p>
+          <span class="location">Plaza Wenceslao</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1592853625511-ad0edcc69c07?w=700&q=80" alt="Galeria Nacional"/>
+        <div class="card-body">
+          <p class="num">03</p>
+          <h3>Galeria Nacional de Praga</h3>
+          <p>La galeria mas importante del pais, con obras de arte desde la Edad Media hasta el arte moderno europeo. Aqui se pueden ver pinturas de Alphonse Mucha, el artista checo mas celebre del mundo.</p>
+          <span class="location">Hradcany, Praga</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="num">10.9M</div><div class="label">Habitantes</div></div>
+    <div class="stat"><div class="num">78,867</div><div class="label">Km cuadrados</div></div>
+    <div class="stat"><div class="num">1,000</div><div class="label">Anos de historia</div></div>
+    <div class="stat"><div class="num">12</div><div class="label">Sitios UNESCO</div></div>
+  </div>
+
+  <!-- PLACES -->
+  <section class="places-section" id="lugares">
+    <div class="section-header">
+      <span class="section-tag">-- Lugares imperdibles --</span>
+      <h2>Rincones que no te puedes perder</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="places-grid">
+
+      <div class="place">
+        <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?w=800&q=80" alt="Castillo de Praga"/>
+        <div class="place-info">
+          <p class="num">01</p>
+          <h3>Castillo de Praga</h3>
+          <p>El castillo habitado mas grande del mundo. Incluye la imponente Catedral de San Vito y jardines con vistas increibles de la ciudad.</p>
+        </div>
+      </div>
+
+      <div class="place">
+        <img src="https://verneus.com/wp-content/uploads/2020/12/Panoramica-del-Puente-de-Carlos.jpg" alt="Puente de Carlos"/>
+        <div class="place-info">
+          <p class="num">02</p>
+          <h3>Puente de Carlos</h3>
+          <p>Un puente medieval del siglo XIV con 30 estatuas barrocas. Kafka lo cruzaba a diario para ir a trabajar. Hoy es el simbolo de Praga.</p>
+        </div>
+      </div>
+
+      <div class="place">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuILnd4M6qQ0ihsIjcJg0CkpdNRkuWBZWcbA&s" alt="Ciudad Vieja"/>
+        <div class="place-info">
+          <p class="num">03</p>
+          <h3>Plaza de la Ciudad Vieja</h3>
+          <p>El corazon historico de Praga, con su famoso Reloj Astronomico del siglo XV. Es un lugar magico a cualquier hora del dia.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-logo">Republica Checa</div>
+    <div class="f-note">Trabajo de Ciencias Sociales -- 3er Grado de Secundaria</div>
+  </footer>
+
+</body>
+</html>
